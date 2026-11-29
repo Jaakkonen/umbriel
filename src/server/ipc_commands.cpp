@@ -7,6 +7,7 @@
 #include "input/cursor.h"
 #include "input/global_shortcuts_controller.h"
 #include "input/input_capture.h"
+#include "input/seat.h"
 #include "layer/layer_surface.h"
 #include "output/identity.h"
 #include "output/output.h"
@@ -790,6 +791,7 @@ namespace umbriel {
       const ScratchpadManager* scratchpads = server.scratchpadManager();
       entry["scratchpad"] = scratchpads != nullptr ? std::string(scratchpads->nameFor(&view)) : std::string{};
       entry["active"] = view.activated();
+      entry["keyboard_focused"] = View::fromSurface(server.seat()->wlr()->keyboard_state.focused_surface) == &view;
       entry["app_id"] = view.appId() != nullptr ? view.appId() : "";
       entry["title"] = view.title() != nullptr ? view.title() : "";
       entry["xdg_tag"] = view.xdgTag().value_or("");
